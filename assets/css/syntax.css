@@ -1,0 +1,22 @@
+/* Cores do código (classes do Chroma, o realce do Hugo). Paleta curta, no azul do site. */
+:root {
+    --code-kw: #0057bd;
+    --code-str: #a3461c;
+    --code-num: #7a3bd1;
+    --code-name: #6f42c1;
+}
+.dark {
+    --code-kw: #6cb1ff;
+    --code-str: #e2a57c;
+    --code-num: #c4a2ff;
+    --code-name: #d19bd0;
+}
+.chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt, .chroma .ow { color: var(--code-kw); }
+.chroma .s, .chroma .s1, .chroma .s2, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd,
+.chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .ss { color: var(--code-str); }
+.chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo { color: var(--code-num); }
+.chroma .na, .chroma .nc, .chroma .nd, .chroma .nf, .chroma .nt { color: var(--code-name); }
+.chroma .c, .chroma .c1, .chroma .ch, .chroma .cm, .chroma .cp, .chroma .cpf, .chroma .cs { color: var(--muted); font-style: italic; }
+/* O realce de ABAP não conhece a sintaxe de CDS e marca chaves e @ como erro */
+.chroma .err { color: inherit; background: none; }
+.chroma .hl { display: block; background: var(--tag-bg); }

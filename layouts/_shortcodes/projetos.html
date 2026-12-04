@@ -1,0 +1,20 @@
+{{- $lang := .Page.Language.Lang }}
+<ul class="entries entries-projects">
+    {{- range hugo.Data.cv.projects }}
+    <li class="entry">
+        <div class="entry-main">
+            <span class="entry-title">{{ .name }}</span>
+            <p class="entry-summary">{{ partial "tr.html" (dict "v" .desc "lang" $lang) }}</p>
+            <p class="entry-links">
+                {{- with .demo }}<a href="{{ . }}" rel="noopener noreferrer">{{ i18n "demo" }} <span aria-hidden="true">&#8599;</span></a>{{ end }}
+                {{- with .github }}<a href="{{ . }}" rel="noopener noreferrer">{{ i18n "github" }} <span aria-hidden="true">&#8599;</span></a>{{ end }}
+            </p>
+        </div>
+        <ul class="tags">
+            {{- range .tags }}
+            <li><span class="tag tag-plain">{{ partial "tr.html" (dict "v" . "lang" $lang) }}</span></li>
+            {{- end }}
+        </ul>
+    </li>
+    {{- end }}
+</ul>

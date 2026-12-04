@@ -1,0 +1,17 @@
+{{ define "main" }}
+<section class="intro">
+    <h1 class="intro-title">Rafael Holder</h1>
+    <p class="intro-role">{{ i18n "role" }}</p>
+    <div class="intro-text">{{ .Content }}</div>
+</section>
+
+<section class="listing">
+    <div class="section-head">
+        <h2>{{ i18n "recent" }}</h2>
+        {{- with site.GetPage "/arquivo" | default (site.GetPage "/archive") }}
+        <a class="section-link" href="{{ .RelPermalink }}">{{ i18n "all_posts" }}</a>
+        {{- end }}
+    </div>
+    {{ partial "post-list.html" (where site.RegularPages "Section" "posts") }}
+</section>
+{{ end }}

@@ -1,73 +1,55 @@
-Site Pessoal & Portfólio - Rafael Holder
-Este é o repositório do meu site pessoal, que serve como currículo, portfólio de projetos e blog. Foi desenvolvido para apresentar minhas habilidades, experiências e conhecimentos como Desenvolvedor SAP ABAP.
+# rafaelholder.github.io
 
-➡️ [Acesse a versão ao vivo aqui](https://rafaelholder.github.io/)
+Site pessoal e blog de Rafael Holder, Desenvolvedor SAP ABAP. No ar em [rafaelholder.github.io](https://rafaelholder.github.io/).
 
-🚀 Sobre o Projeto
-Este site foi criado para ser um hub central das minhas informações profissionais. O design usa o azul SAP como cor de destaque e uma assinatura (a fonte Herr Von Muellerhoff convertida em SVG) no cabeçalho, no lugar da foto e no rodapé. As iniciais RH no mesmo estilo (assets/logo.svg) são o ícone do site.
+É um blog de texto: a página inicial lista os posts por mês, cada post tem tags, e há páginas de Sobre, Projetos e Arquivo. O site tem versão em português (na raiz) e em inglês (em `/en/`), tema claro e escuro e a assinatura em SVG como logo.
 
-✨ Funcionalidades
-Totalmente Responsivo: Design adaptável para uma ótima experiência em desktops, tablets e celulares.
+## Como está organizado
 
-Português e Inglês: Botão PT/EN no topo. O idioma também pode ser escolhido pelo link, com ?lang=en ou ?lang=pt.
+| Caminho | O que tem |
+|---|---|
+| `hugo.toml` | Configuração: idiomas, menus, links de contato |
+| `content/pt/`, `content/en/` | Textos em Markdown, um diretório por idioma |
+| `content/*/posts/` | Os posts. Um post e a tradução dele compartilham o `translationKey` |
+| `data/cv.yaml` | Experiência, habilidades e projetos, nos dois idiomas |
+| `layouts/` | Templates do Hugo, partials e shortcodes (`experiencia`, `habilidades`, `projetos`) |
+| `assets/css/`, `assets/js/` | CSS e JavaScript, minificados pelo Hugo no build |
+| `i18n/` | Textos fixos da interface em PT e EN |
+| `static/assets/` | Ícone, og-image e imagens servidas como estão |
+| `.github/workflows/hugo.yml` | Compila e publica no GitHub Pages a cada push na `main` |
 
-Tema Claro e Escuro: Botão no topo; sem escolha salva, o site segue o tema do sistema.
+## Rodar localmente
 
-Single-Page Application (SPA): Navegação fluida com rolagem suave entre as seções.
+Precisa do [Hugo extended](https://gohugo.io/) (no Windows: `winget install Hugo.Hugo.Extended`).
 
-Seções Detalhadas:
+```
+hugo server
+```
 
-Sobre Mim: Uma introdução à minha jornada profissional.
+O site abre em http://localhost:1313. Para gerar os arquivos finais em `public/` (fora do Git), rode `hugo --gc --minify`.
 
-Experiência: Uma linha do tempo com minhas principais posições.
+## Escrever um post
 
-Habilidades: Destaque para as tecnologias e frameworks que domino.
+Crie `content/pt/posts/<slug>.md`:
 
-Portfólio: Galeria para exibir meus projetos mais relevantes.
+```markdown
+---
+title: "Título do post"
+date: 2026-12-04
+description: "Resumo de uma ou duas frases, que aparece na lista e no compartilhamento."
+tags: ["sap", "abap"]
+translationKey: "um-identificador"
+---
 
-Blog: Espaço para compartilhar artigos e insights sobre segurança.
+Texto em Markdown.
+```
 
-Contato: Links diretos para e-mail e redes sociais profissionais.
+Para a versão em inglês, crie `content/en/posts/<slug>.md` com o mesmo `translationKey`. Um post sem tradução aparece só no idioma em que foi escrito. Para um texto que vive em outro lugar (como no LinkedIn), acrescente `external: "<url>"` e o post ganha o link para o original.
 
-🛠️ Tecnologias Utilizadas
-O projeto foi construído utilizando tecnologias web modernas e focadas em performance e design:
+## Publicação
 
-HTML5: Para a estrutura semântica do conteúdo.
+O GitHub Pages não compila Hugo sozinho, então o workflow `hugo.yml` faz isso. Em Settings > Pages > Build and deployment, a origem precisa ser **GitHub Actions**.
 
-Tailwind CSS: Para a estilização rápida e responsiva através de classes utilitárias, compilado em assets/css/style.css.
+## Licença
 
-JavaScript (Vanilla): Para interatividade, como o menu mobile, os efeitos de scroll, a troca de idioma e de tema (assets/js/main.js).
-
-Lucide Icons: Para os ícones vetoriais, garantindo leveza e nitidez.
-
-Google Fonts: Para a tipografia (famílias 'Inter' e 'JetBrains Mono').
-
-🎨 Como recompilar o CSS
-O CSS sai de src/input.css e tailwind.config.js. Depois de mudar classes no index.html ou no main.js, rode (precisa do Node.js):
-
-npm run build
-
-Use npm run watch para recompilar sozinho enquanto edita. O assets/css/style.css gerado vai junto no commit, porque o GitHub Pages não roda o build.
-
-🔧 Como Utilizar e Customizar
-Você pode clonar este repositório para usar como base para o seu próprio site.
-
-Clone o repositório:
-
-git clone https://github.com/rafaelholder/rafaelholder.github.io.git
-
-Abra o arquivo index.html em um editor de código de sua preferência (como o VS Code).
-
-Personalize o conteúdo:
-
-Textos: Altere diretamente no HTML os textos em português das seções Sobre, Experiência, etc. As versões em inglês ficam em assets/js/main.js, com a mesma chave do atributo data-i18n.
-
-Imagem de Perfil: Na seção #sobre, troque o <svg> da assinatura dentro de .signature-frame por uma <img> com a sua foto.
-
-Links: Atualize os href das tags <a> com seus links do LinkedIn, GitHub e e-mail.
-
-Projetos e Blog: Modifique as seções #portfolio e #blog para adicionar seus próprios projetos e artigos.
-
-Abra no navegador: Você pode abrir o arquivo index.html diretamente no seu navegador para visualizar as alterações localmente.
-
-Feito com 💙 por Holder.
+MIT, ver [LICENSE](LICENSE).

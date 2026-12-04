@@ -1,0 +1,25 @@
+{{- /* Arquivo completo: todos os posts agrupados por ano, e as tags no fim. */ -}}
+{{- range (where site.RegularPages "Section" "posts").GroupByDate "2006" }}
+<div class="month">
+    <h3 class="month-label">{{ .Key }}</h3>
+    <span class="month-count">{{ i18n "posts" (len .Pages) }}</span>
+</div>
+<ul class="entries entries-compact">
+    {{- range .Pages }}
+    <li class="entry">
+        <time class="entry-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format (i18n "date_short") .Date }}</time>
+        <div class="entry-main"><a class="entry-title" href="{{ .RelPermalink }}">{{ .Title }}</a></div>
+        {{ partial "tags.html" . }}
+    </li>
+    {{- end }}
+</ul>
+{{- end }}
+
+{{- with site.Taxonomies.tags }}
+<h2 class="archive-tags-title">{{ i18n "tags" }}</h2>
+<ul class="tag-cloud">
+    {{- range .ByCount }}
+    <li><a class="tag" href="{{ .Page.RelPermalink }}">#{{ .Page.Data.Term }}</a> <span class="tag-count">{{ .Count }}</span></li>
+    {{- end }}
+</ul>
+{{- end }}

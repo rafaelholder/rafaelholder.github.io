@@ -1,0 +1,7 @@
+{{- with .GetTerms "tags" }}
+<ul class="tags">
+    {{- range . }}
+    <li><a class="tag" href="{{ .RelPermalink }}">#{{ .Data.Term }}</a></li>
+    {{- end }}
+</ul>
+{{- end }}
