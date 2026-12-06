@@ -36,6 +36,7 @@
     <!-- Aplica o tema antes de desenhar a página, para não piscar -->
     <script>
         (function () {
+            document.documentElement.classList.add('js');
             var saved = null;
             try { saved = localStorage.getItem('theme'); } catch (e) {}
             var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -53,6 +54,7 @@
     <a class="skip-link" href="#conteudo">{{ i18n "skip" }}</a>
     {{ partial "signature-symbol.html" . }}
     {{ partial "header.html" . }}
+    {{ partial "notice.html" . }}
     <main id="conteudo" class="wrap">
         {{ block "main" . }}{{ end }}
     </main>

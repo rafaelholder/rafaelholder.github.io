@@ -40,6 +40,13 @@ timeZone = "America/Recife"
   [languages.pt.params]
     description = "Rafael Holder, Desenvolvedor SAP ABAP na EY. S/4HANA, CDS Views, RAP e Joule, com experiência em backend Java e Segurança da Informação."
     ogLocale = "pt_BR"
+    # Faixa de aviso abaixo do cabeçalho. Apague noticeTitle para escondê-la.
+    noticeLead = "Projeto novo"
+    noticeTitle = "Clean Social Networks"
+    noticeText = "YouTube e LinkedIn sem distrações"
+    noticePage = "/posts/extensao-youtube-linkedin"
+    noticeLinkText = "Ver no GitHub"
+    noticeURL = "https://github.com/rafaelholder/clean-social-networks"
   [[languages.pt.menus.main]]
     name = "Blog"
     pageRef = "/"
@@ -65,6 +72,12 @@ timeZone = "America/Recife"
   [languages.en.params]
     description = "Rafael Holder, SAP ABAP Developer at EY. S/4HANA, CDS Views, RAP and Joule, with experience in Java backend development and information security."
     ogLocale = "en_US"
+    noticeLead = "New project"
+    noticeTitle = "Clean Social Networks"
+    noticeText = "YouTube and LinkedIn without the clutter"
+    noticePage = "/posts/clean-social-networks-extension"
+    noticeLinkText = "View on GitHub"
+    noticeURL = "https://github.com/rafaelholder/clean-social-networks"
   [[languages.en.menus.main]]
     name = "Blog"
     pageRef = "/"

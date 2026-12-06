@@ -44,4 +44,23 @@
         if (!storage.get('theme')) applyTheme(e.matches);
     });
     updateButton();
+
+    // Posts recentes em lista ou em grade, lembrando a escolha
+    var listing = document.querySelector('.listing[data-view]');
+    if (listing) {
+        var viewButtons = listing.querySelectorAll('.view-toggle button');
+        var setView = function (view) {
+            listing.dataset.view = view;
+            viewButtons.forEach(function (b) {
+                b.setAttribute('aria-pressed', String(b.dataset.view === view));
+            });
+        };
+        viewButtons.forEach(function (b) {
+            b.addEventListener('click', function () {
+                storage.set('view', b.dataset.view);
+                setView(b.dataset.view);
+            });
+        });
+        if (storage.get('view') === 'grid') setView('grid');
+    }
 })();

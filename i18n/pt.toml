@@ -23,6 +23,12 @@ github = "Ver no GitHub"
 email = "E-mail"
 rights = "Todos os direitos reservados."
 
+featured = "Destaques"
+view_label = "Modo de exibição"
+view_list = "Lista"
+view_grid = "Grade"
+date_card = "02 Jan 2006"
+original_linkedin = "Ver a publicação original no LinkedIn"
 [posts]
 one = "{{ .Count }} post"
 other = "{{ .Count }} posts"

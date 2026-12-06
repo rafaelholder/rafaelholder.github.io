@@ -23,7 +23,7 @@
     </div>
 
     {{- with .Params.external }}
-    <p class="external-link"><a href="{{ . }}" rel="noopener noreferrer">{{ i18n "read_linkedin" }} <span aria-hidden="true">&#8599;</span></a></p>
+    <p class="external-link"><a href="{{ . }}" rel="noopener noreferrer">{{ if $.Params.fullText }}{{ i18n "original_linkedin" }}{{ else }}{{ i18n "read_linkedin" }}{{ end }} <span aria-hidden="true">&#8599;</span></a></p>
     {{- end }}
 
     {{- if eq .Params.list "archive" }}

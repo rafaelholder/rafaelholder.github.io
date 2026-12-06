@@ -1,0 +1,9 @@
+{{- /* Card de post (destaques e modo grade). */ -}}
+<article class="card">
+    <time class="card-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format (i18n "date_card") .Date }}</time>
+    <h3 class="card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{- with .Description }}
+    <p class="card-summary">{{ . }}</p>
+    {{- end }}
+    <div class="card-tags">{{ partial "tags.html" . }}</div>
+</article>

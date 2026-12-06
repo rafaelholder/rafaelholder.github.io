@@ -38,6 +38,12 @@ skills:
       - { pt: "Comunicação assertiva", en: "Assertive communication" }
 
 projects:
+  - name: "Clean Social Networks"
+    desc:
+      pt: "Extensão de navegador (Manifest V3) que esconde recomendações, Shorts, notícias e ofertas do YouTube e do LinkedIn. Permissões mínimas, sem código remoto e 58 testes no GitHub Actions."
+      en: "Browser extension (Manifest V3) that hides YouTube and LinkedIn recommendations, Shorts, news and upsells. Minimal permissions, no remote code and 58 tests on GitHub Actions."
+    tags: ["JavaScript", "Manifest V3", "GitHub Actions", "Dependabot"]
+    github: "https://github.com/rafaelholder/clean-social-networks"
   - name: "SecureValidator"
     desc:
       pt: "Cadastro e login pelo terminal, com senhas em hash bcrypt e banco SQLite. Tem testes e CI."
