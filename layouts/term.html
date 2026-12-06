@@ -1,0 +1,9 @@
+{{ define "main" }}
+<header class="page-head">
+    <h1>#{{ .Data.Term }}</h1>
+    <p class="page-lede">{{ i18n "posts" (len .Pages) }} &middot; <a href="{{ .Parent.RelPermalink }}">{{ i18n "all_tags" }}</a></p>
+</header>
+<section class="listing">
+    {{ partial "post-list.html" .Pages }}
+</section>
+{{ end }}

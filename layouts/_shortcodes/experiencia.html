@@ -1,0 +1,13 @@
+{{- $lang := .Page.Language.Lang }}
+<ul class="entries entries-cv">
+    {{- range hugo.Data.cv.experience }}
+    <li class="entry">
+        <span class="entry-date">{{ partial "tr.html" (dict "v" .period "lang" $lang) }}</span>
+        <div class="entry-main">
+            <span class="entry-title">{{ partial "tr.html" (dict "v" .role "lang" $lang) }}</span>
+            <span class="entry-org">{{ partial "tr.html" (dict "v" .org "lang" $lang) }}</span>
+            <p class="entry-summary">{{ partial "tr.html" (dict "v" .desc "lang" $lang) }}</p>
+        </div>
+    </li>
+    {{- end }}
+</ul>

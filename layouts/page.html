@@ -1,0 +1,44 @@
+{{ define "main" }}
+{{- $isPost := eq .Section "posts" }}
+<article class="article{{ with .Params.list }} article-{{ . }}{{ end }}">
+    <header class="article-head">
+        {{- if .Params.signature }}
+        <svg class="article-signature" viewBox="0 0 4483 1424" role="img" aria-label="{{ .Params.signature }}"><use href="#signature"/></svg>
+        {{- end }}
+        <h1>{{ .Title }}</h1>
+        {{- if $isPost }}
+        <p class="article-meta">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format (i18n "date_long") .Date }}</time>
+            <span aria-hidden="true">&middot;</span>
+            {{ i18n "reading" .ReadingTime }}
+        </p>
+        {{ partial "tags.html" . }}
+        {{- else }}
+        {{ with .Description }}<p class="page-lede">{{ . }}</p>{{ end }}
+        {{- end }}
+    </header>
+
+    <div class="prose">
+        {{ .Content }}
+    </div>
+
+    {{- with .Params.external }}
+    <p class="external-link"><a href="{{ . }}" rel="noopener noreferrer">{{ if $.Params.fullText }}{{ i18n "original_linkedin" }}{{ else }}{{ i18n "read_linkedin" }}{{ end }} <span aria-hidden="true">&#8599;</span></a></p>
+    {{- end }}
+
+    {{- if eq .Params.list "archive" }}
+    {{ partial "archive.html" . }}
+    {{- end }}
+
+    {{- if $isPost }}
+    <nav class="post-nav">
+        {{- with .NextInSection }}
+        <a class="post-nav-newer" href="{{ .RelPermalink }}"><span>{{ i18n "newer" }}</span>{{ .Title }}</a>
+        {{- end }}
+        {{- with .PrevInSection }}
+        <a class="post-nav-older" href="{{ .RelPermalink }}"><span>{{ i18n "older" }}</span>{{ .Title }}</a>
+        {{- end }}
+    </nav>
+    {{- end }}
+</article>
+{{ end }}

@@ -1,0 +1,22 @@
+{{- /* Faixa de aviso abaixo do cabeçalho, configurada em hugo.toml (languages.*.params.notice*). */ -}}
+{{- with site.Language.Params }}
+{{- if .noticeTitle }}
+<aside class="site-notice" aria-label="{{ .noticeLead }}">
+    <div class="wrap notice-inner">
+        <p class="notice-text">
+            <strong>{{ .noticeLead }}</strong>
+            <span class="notice-sep" aria-hidden="true">&middot;</span>
+            {{- $page := site.GetPage .noticePage }}
+            {{- if $page }}
+            <a href="{{ $page.RelPermalink }}"><em>{{ .noticeTitle }}</em></a>{{ with .noticeText }}: {{ . }}{{ end }}
+            {{- else }}
+            <em>{{ .noticeTitle }}</em>{{ with .noticeText }}: {{ . }}{{ end }}
+            {{- end }}
+        </p>
+        {{- with .noticeURL }}
+        <a class="notice-link" href="{{ . }}" rel="noopener noreferrer">{{ $.Language.Params.noticeLinkText }} <span aria-hidden="true">&#8599;</span></a>
+        {{- end }}
+    </div>
+</aside>
+{{- end }}
+{{- end }}

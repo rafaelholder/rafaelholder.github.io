@@ -1,0 +1,15 @@
+<footer class="site-footer">
+    <div class="wrap footer-inner">
+        <svg class="footer-signature" viewBox="0 0 4483 1424" aria-hidden="true"><use href="#signature"/></svg>
+        <ul class="footer-links">
+            <li><a href="mailto:{{ site.Params.email }}">{{ i18n "email" }}</a></li>
+            <li><a href="{{ site.Params.linkedin }}" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="{{ site.Params.github }}" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="{{ site.Params.credly }}" rel="noopener noreferrer">Credly</a></li>
+            {{- with site.Home.OutputFormats.Get "rss" }}
+            <li><a href="{{ .RelPermalink }}">RSS</a></li>
+            {{- end }}
+        </ul>
+        <p class="copyright">&copy; {{ now.Year }} Rafael Holder. {{ i18n "rights" }}</p>
+    </div>
+</footer>
