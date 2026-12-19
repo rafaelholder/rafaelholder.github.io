@@ -21,13 +21,24 @@ experience:
       pt: "Automação de processos com Python/Bash, monitoramento de SOC, segurança de bancos de dados e adequação à ISO 27001 e LGPD."
       en: "Process automation with Python/Bash, SOC monitoring, database security, and ISO 27001 and LGPD compliance."
 
+certifications:
+  - name: "SAP Certified - Joule Studio Developer"
+    issuer: "SAP"
+    date: { pt: "dez 2026", en: "Dec 2026" }
+  - name: "SAP Certified Back-End Developer"
+    issuer: "SAP"
+  - name: "Red Hat System Administration I (RH124)"
+    issuer: "Red Hat"
+    date: { pt: "out 2025", en: "Oct 2025" }
+    url: "https://www.credly.com/badges/51b992b8-96ab-453a-94a5-86a73e4afb1f"
+
 skills:
   - name: "SAP"
-    items: ["SAP ABAP", "SAP S/4HANA", "CDS Views", "RAP", "Joule"]
+    items: ["SAP ABAP", "SAP S/4HANA", "CDS Views", "RAP", "Joule", "Joule Studio"]
   - name: "Backend"
-    items: ["Java", "Spring Boot", "Python", "SQL"]
+    items: ["Java", "Spring Boot", "TypeScript", "NestJS", "Python", "SQL", "PostgreSQL"]
   - name: "Infra & Cloud"
-    items: ["Linux", "Docker", "AWS"]
+    items: ["Linux", "Docker", "AWS", "Keycloak", "RabbitMQ"]
   - name: { pt: "Segurança", en: "Security" }
     items:
       - { pt: "Segurança da Informação", en: "Information Security" }
@@ -38,6 +49,18 @@ skills:
       - { pt: "Comunicação assertiva", en: "Assertive communication" }
 
 projects:
+  - name: "gestao-estoque-api"
+    desc:
+      pt: "API de gestão de estoque multi-depósito em Java 25 e Spring Boot 4: lotes por FEFO, concorrência segura, aprovação de ajuste por dois gestores, Keycloak, outbox com RabbitMQ e Testcontainers. Cada regra de negócio é numerada e provada por teste."
+      en: "Multi-warehouse inventory API in Java 25 and Spring Boot 4: FEFO batches, safe concurrency, two-manager approval for adjustments, Keycloak, RabbitMQ outbox and Testcontainers. Every business rule is numbered and proven by a test."
+    tags: ["Java", "Spring Boot", "PostgreSQL", "Keycloak", "RabbitMQ", "Docker Compose"]
+    github: "https://github.com/rafaelholder/gestao-estoque-api"
+  - name: "assinaturas-pagamentos"
+    desc:
+      pt: "API de planos, assinaturas e cobrança recorrente em NestJS integrada ao Stripe (modo de teste): webhooks duplicados ou fora de ordem, reembolso concorrente, conciliação e trilha de auditoria. Roda sem conta no Stripe, com um simulador da mesma API."
+      en: "Plans, subscriptions and recurring billing API in NestJS, integrated with Stripe (test mode): duplicate or out-of-order webhooks, concurrent refunds, reconciliation and an audit trail. Runs without a Stripe account, using a simulator of the same API."
+    tags: ["TypeScript", "NestJS", "PostgreSQL", "Drizzle", "Stripe", "Keycloak"]
+    github: "https://github.com/rafaelholder/assinaturas-pagamentos"
   - name: "Clean Social Networks"
     desc:
       pt: "Extensão de navegador (Manifest V3) que esconde recomendações, Shorts, notícias e ofertas do YouTube e do LinkedIn. Permissões mínimas, sem código remoto e 58 testes no GitHub Actions."
@@ -63,3 +86,15 @@ projects:
     tags: ["Next.js", "React", "d3-hierarchy", { pt: "WebSocket da Binance", en: "Binance WebSocket" }]
     demo: "https://rafaelholder.github.io/Crypto_Bubbles_BR/"
     github: "https://github.com/rafaelholder/Crypto_Bubbles_BR"
+  - name: "taskflow-devsecops"
+    desc:
+      pt: "Laboratório final de DevSecOps, em grupo: esteira de CI segura para a aplicação TaskFlow, com SAST, DAST, análise de IaC e observabilidade."
+      en: "Final DevSecOps lab, done as a team: a secure CI pipeline for the TaskFlow app, with SAST, DAST, IaC scanning and observability."
+    tags: ["Python", "GitHub Actions", "DAST", "IaC"]
+    github: "https://github.com/rafaelholder/taskflow-devsecops"
+  - name: "android-tv-otimizador"
+    desc:
+      pt: "Scripts PowerShell e guia passo a passo para otimizar Android TV e sticks (Xiaomi, TCL) via ADB, sem root, com restauração."
+      en: "PowerShell scripts and a step-by-step guide to optimize Android TV and sticks (Xiaomi, TCL) over ADB, without root, with a restore path."
+    tags: ["PowerShell", "ADB", "Android TV"]
+    github: "https://github.com/rafaelholder/android-tv-otimizador"

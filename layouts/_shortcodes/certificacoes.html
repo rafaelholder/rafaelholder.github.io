@@ -1,0 +1,16 @@
+{{- $lang := .Page.Language.Lang }}
+<ul class="entries entries-cv">
+    {{- range hugo.Data.cv.certifications }}
+    <li class="entry">
+        <span class="entry-date">{{ with .date }}{{ partial "tr.html" (dict "v" . "lang" $lang) }}{{ end }}</span>
+        <div class="entry-main">
+            {{- if .url }}
+            <a class="entry-title" href="{{ .url }}" rel="noopener noreferrer">{{ .name }}</a>
+            {{- else }}
+            <span class="entry-title">{{ .name }}</span>
+            {{- end }}
+            <span class="entry-org">{{ .issuer }}</span>
+        </div>
+    </li>
+    {{- end }}
+</ul>

@@ -15,6 +15,10 @@ This background in backend and security helps me deliver scalable, secure SAP so
 
 {{< experiencia >}}
 
+## Certifications
+
+{{< certificacoes >}}
+
 ## Skills
 
 {{< habilidades >}}

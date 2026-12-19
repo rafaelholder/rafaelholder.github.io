@@ -15,6 +15,10 @@ Essa base em backend e segurança me ajuda a entregar soluções SAP escaláveis
 
 {{< experiencia >}}
 
+## Certificações
+
+{{< certificacoes >}}
+
 ## Habilidades
 
 {{< habilidades >}}
