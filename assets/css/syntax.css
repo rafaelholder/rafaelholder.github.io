@@ -1,15 +1,15 @@
-/* Cores do código (classes do Chroma, o realce do Hugo). Paleta curta, no azul do site. */
+/* Cores do código (classes do Chroma, o realce do Hugo). Paleta curta: o âmbar do site nas palavras-chave. */
 :root {
-    --code-kw: #0057bd;
-    --code-str: #a3461c;
-    --code-num: #7a3bd1;
-    --code-name: #6f42c1;
+    --code-kw: #9a5b00;
+    --code-str: #2b6e3a;
+    --code-num: #6b3fc0;
+    --code-name: #0b5cad;
 }
 .dark {
-    --code-kw: #6cb1ff;
-    --code-str: #e2a57c;
+    --code-kw: #ffb020;
+    --code-str: #8fd19e;
     --code-num: #c4a2ff;
-    --code-name: #d19bd0;
+    --code-name: #7cc4ff;
 }
 .chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt, .chroma .ow { color: var(--code-kw); }
 .chroma .s, .chroma .s1, .chroma .s2, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd,

@@ -39,10 +39,6 @@
         applyTheme(dark);
     });
 
-    // Sem escolha salva, acompanha a troca de tema do sistema
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-        if (!storage.get('theme')) applyTheme(e.matches);
-    });
     updateButton();
 
     // Posts recentes em lista ou em grade, lembrando a escolha

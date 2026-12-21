@@ -2,7 +2,7 @@
 
 Site pessoal e blog de Rafael Holder, Desenvolvedor SAP ABAP. No ar em [rafaelholder.github.io](https://rafaelholder.github.io/).
 
-É um blog de texto: a página inicial lista os posts por mês, cada post tem tags, e há páginas de Sobre, Projetos e Arquivo. O site tem versão em português (na raiz) e em inglês (em `/en/`), tema claro e escuro e a assinatura em SVG como logo.
+É um blog de texto: a página inicial lista os posts por mês, cada post tem tags, e há páginas de Sobre, Projetos e Arquivo. O site tem versão em português (na raiz) e em inglês (em `/en/`), tema escuro (padrão) e claro, e a identidade visual "Terminal": marca `› rh_`, títulos em Martian Mono, texto em IBM Plex Sans e o âmbar como destaque.
 
 ## Como está organizado
 
