@@ -1,15 +1,13 @@
 {{- $lang := .Page.Language.Lang }}
-<ul class="entries entries-cv">
+<ul class="rows rows-cv" role="list">
     {{- range hugo.Data.cv.certifications }}
-    <li class="entry">
-        <span class="entry-date">{{ with .date }}{{ partial "tr.html" (dict "v" . "lang" $lang) }}{{ end }}</span>
-        <div class="entry-main">
-            {{- if .url }}
-            <a class="entry-title" href="{{ .url }}" rel="noopener noreferrer">{{ .name }}</a>
-            {{- else }}
-            <span class="entry-title">{{ .name }}</span>
-            {{- end }}
-            <span class="entry-org">{{ .issuer }}</span>
+    {{- $url := .url }}
+    {{- with .post }}{{ with site.GetPage (index . $lang) }}{{ $url = .RelPermalink }}{{ end }}{{ end }}
+    <li class="row">
+        <p class="row-date">{{ with .date }}{{ partial "tr.html" (dict "v" . "lang" $lang) }}{{ end }}</p>
+        <div class="row-body">
+            <h3 class="row-title">{{ if $url }}<a href="{{ $url }}"{{ if .url }} rel="noopener noreferrer"{{ end }}>{{ .name }}{{ if .url }}{{ partial "icon.html" "out" }}{{ end }}</a>{{ else }}{{ .name }}{{ end }}</h3>
+            <p class="row-org">{{ .issuer }}</p>
         </div>
     </li>
     {{- end }}

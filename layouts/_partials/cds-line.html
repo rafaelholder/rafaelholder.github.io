@@ -1,0 +1,13 @@
+{{- /* Realce de uma linha de CDS: anotação, palavras-chave, texto entre aspas e cardinalidade.
+       O Chroma só conhece ABAP clássico e erra a sintaxe de CDS. */ -}}
+{{- $l := htmlEscape . }}
+{{- if findRE `^\s*@` $l }}
+{{- $l = replaceRE `(&#39;.*?&#39;)` `<span class="c-str">$1</span>` $l }}
+{{- $l = replaceRE `(#[A-Z_]{2,})` `<span class="c-num">$1</span>` $l }}
+{{- $l = replaceRE `^(\s*)(@[\w.]+)` `$1<span class="c-ann">$2</span>` $l }}
+{{- else }}
+{{- $l = replaceRE `(\[[0-9.*]+\])` `<span class="c-num">$1</span>` $l }}
+{{- $l = replaceRE `\b(define|root|view|entity|as|select|from|composition|association|to|parent|of|key|on|where)\b` `<span class="c-kw">$1</span>` $l }}
+{{- end }}
+{{- $l = safeHTML $l }}
+{{- return $l }}

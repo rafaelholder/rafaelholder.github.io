@@ -1,0 +1,42 @@
+{{- /* Abertura da home: a view CDS que descreve o site e, embaixo, a prévia dos dados dela.
+       data-f liga a linha do código à linha da tabela (realce só com CSS, em main.css). */ -}}
+{{- $lang := .Language.Lang }}
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- $cert := index hugo.Data.cv.certifications 0 }}
+{{- $certPage := site.GetPage (index $cert.post $lang) }}
+{{- $sap := index hugo.Data.cv.skills 0 }}
+{{- $lines := slice
+    (dict "c" "@AccessControl.authorizationCheck: #NOT_REQUIRED" "k" "line-note")
+    (dict "c" "@EndUserText.label: 'Rafael Holder'")
+    (dict "c" "define root view entity ZR_RafaelHolder")
+    (dict "c" "  as select from zrafaelholder")
+    (dict "c" "  composition [0..*] of ZR_Project as _Project")
+    (dict "c" "  composition [0..*] of ZR_Post    as _Post")
+    (dict "c" "{")
+    (dict "c" "  key id,")
+    (dict "c" "      role," "f" "role")
+    (dict "c" "      company," "f" "company")
+    (dict "c" "      stack," "f" "stack")
+    (dict "c" "      certification," "f" "certification")
+    (dict "c" "      _Project," "f" "project")
+    (dict "c" "      _Post" "f" "post")
+    (dict "c" "}") }}
+<div class="adt">
+    <div class="adt-code" role="region" tabindex="0" aria-label="{{ i18n "cds_label" }}"><pre><code>
+{{- range $i, $l := $lines -}}
+<span class="line{{ with $l.k }} {{ . }}{{ end }}"{{ with $l.f }} data-f="{{ . }}"{{ end }}>{{ partial "cds-line.html" $l.c }}
+</span>
+{{- end -}}
+</code></pre></div>
+    <table class="adt-data">
+        <caption><span>{{ i18n "preview_label" }}</span><span class="visually-hidden">: {{ i18n "preview_caption" }}</span></caption>
+        <tbody>
+            <tr data-f="role"><th scope="row">role</th><td>{{ i18n "role" }}</td></tr>
+            <tr data-f="company"><th scope="row">company</th><td>EY</td></tr>
+            <tr data-f="stack"><th scope="row">stack</th><td>{{ delimit $sap.items ", " }}</td></tr>
+            <tr data-f="certification"><th scope="row">certification</th><td>{{ with $certPage }}<a href="{{ .RelPermalink }}">{{ $cert.name }}</a>{{ else }}{{ $cert.name }}{{ end }}, {{ partial "tr.html" (dict "v" $cert.date "lang" $lang) }}</td></tr>
+            <tr data-f="project"><th scope="row">_Project</th><td><a href="#projects">{{ i18n "project_count" (len hugo.Data.cv.projects) }}</a></td></tr>
+            <tr data-f="post"><th scope="row">_Post</th><td><a href="#posts">{{ i18n "posts" (len $posts) }}</a></td></tr>
+        </tbody>
+    </table>
+</div>

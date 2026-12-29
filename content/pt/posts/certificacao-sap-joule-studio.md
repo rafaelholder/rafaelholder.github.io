@@ -4,7 +4,6 @@ date: 2026-12-17
 description: "Passei na certificação SAP Certified - Joule Studio Developer (C_JSD), uma prova prática em que se constrói e defende um agente no Joule Studio."
 tags: ["sap", "joule", "certificação"]
 translationKey: "sap-joule-studio-cert"
-featured: true
 ---
 
 Passei na certificação **SAP Certified - Joule Studio Developer** (código C_JSD).

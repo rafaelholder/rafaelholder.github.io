@@ -1,4 +1,5 @@
-// Troca de tema e de idioma. O tema inicial já foi aplicado por um script no <head>.
+// Troca de tema, endereços antigos e linhas de código que acompanham a leitura.
+// O tema inicial já foi aplicado por theme.js, no <head>.
 (function () {
     var root = document.documentElement;
     var storage = {
@@ -10,15 +11,15 @@
     var params = new URLSearchParams(location.search);
     var onPtHome = location.pathname === '/' || location.pathname === '/index.html';
     if (onPtHome && params.get('lang') === 'en') {
-        location.replace('/en/' + location.hash);
+        var en = { '#about': 'about/', '#sobre': 'about/', '#experiencia': 'about/', '#habilidades': 'about/', '#contato': 'about/', '#projects': 'projects/', '#portfolio': 'projects/' };
+        location.replace('/en/' + (en[location.hash] || ''));
         return;
     }
     var oldAnchors = {
         '#sobre': 'sobre/', '#experiencia': 'sobre/', '#habilidades': 'sobre/', '#contato': 'sobre/',
-        '#portfolio': 'projetos/', '#blog': '',
-        '#about': 'sobre/', '#projects': 'projetos/'
+        '#portfolio': 'projetos/', '#about': 'sobre/'
     };
-    if (onPtHome && location.hash in oldAnchors && oldAnchors[location.hash]) {
+    if (onPtHome && oldAnchors[location.hash]) {
         location.replace('/' + oldAnchors[location.hash]);
         return;
     }
@@ -28,8 +29,10 @@
     var updateButton = function () {
         button.setAttribute('aria-label', isDark() ? button.dataset.labelLight : button.dataset.labelDark);
     };
+    var themeColor = document.querySelector('meta[name="theme-color"]');
     var applyTheme = function (dark) {
         root.classList.toggle('dark', dark);
+        themeColor.content = dark ? '#0f1115' : '#f4f5f7';
         updateButton();
     };
 
@@ -41,22 +44,33 @@
 
     updateButton();
 
-    // Posts recentes em lista ou em grade, lembrando a escolha
-    var listing = document.querySelector('.listing[data-view]');
-    if (listing) {
-        var viewButtons = listing.querySelectorAll('.view-toggle button');
-        var setView = function (view) {
-            listing.dataset.view = view;
-            viewButtons.forEach(function (b) {
-                b.setAttribute('aria-pressed', String(b.dataset.view === view));
+    // Voltar pelo navegador traz a página guardada, com o tema de quando ela foi aberta
+    window.addEventListener('pageshow', function (e) {
+        if (e.persisted) applyTheme(storage.get('theme') !== 'light');
+    });
+
+    // Post com split: true. O título que está sendo lido acende as linhas de data-lines ("6-14").
+    var titles = Array.prototype.slice.call(document.querySelectorAll('.post-split .prose [data-lines]'));
+    var lines = document.querySelectorAll('.post-split .code-cds .line');
+    if (titles.length && lines.length) {
+        var active = null;
+        var queued = false;
+        var follow = function () {
+            queued = false;
+            var limit = window.innerHeight * 0.45;
+            var now = null;
+            titles.forEach(function (t) { if (t.getBoundingClientRect().top < limit) now = t; });
+            if (now === active) return;
+            active = now;
+            var range = now ? now.dataset.lines.split('-').map(Number) : [0, 0];
+            lines.forEach(function (line) {
+                var n = Number(line.dataset.n);
+                line.classList.toggle('on', n >= range[0] && n <= (range[1] || range[0]));
             });
         };
-        viewButtons.forEach(function (b) {
-            b.addEventListener('click', function () {
-                storage.set('view', b.dataset.view);
-                setView(b.dataset.view);
-            });
-        });
-        if (storage.get('view') === 'grid') setView('grid');
+        window.addEventListener('scroll', function () {
+            if (!queued) { queued = true; requestAnimationFrame(follow); }
+        }, { passive: true });
+        follow();
     }
 })();

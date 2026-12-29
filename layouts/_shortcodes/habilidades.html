@@ -1,13 +1,11 @@
 {{- $lang := .Page.Language.Lang }}
-<dl class="skills">
+<dl class="rows rows-cv">
     {{- range hugo.Data.cv.skills }}
-    <dt>{{ partial "tr.html" (dict "v" .name "lang" $lang) }}</dt>
-    <dd>
-        <ul class="tags tags-inline">
-            {{- range .items }}
-            <li><span class="tag tag-plain">{{ partial "tr.html" (dict "v" . "lang" $lang) }}</span></li>
-            {{- end }}
-        </ul>
-    </dd>
+    <div class="row">
+        <dt class="row-date">{{ partial "tr.html" (dict "v" .name "lang" $lang) }}</dt>
+        <dd class="row-body">
+            {{- range $i, $t := .items }}{{ if $i }}, {{ end }}{{ partial "tr.html" (dict "v" $t "lang" $lang) }}{{ end -}}
+        </dd>
+    </div>
     {{- end }}
 </dl>

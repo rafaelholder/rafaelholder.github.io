@@ -1,0 +1,9 @@
+{{- /* Aplica o tema salvo antes de desenhar a página, para não piscar. Escuro é o padrão.
+       A CSP libera só este script embutido, pelo hash; ela fica fora do hugo server, que injeta o livereload. */ -}}
+{{- $theme := resources.Get "js/theme.js" | minify | fingerprint "sha256" }}
+{{- if hugo.IsProduction }}
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' '{{ $theme.Data.Integrity }}'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+{{- end }}
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0f1115">
+<script>{{ $theme.Content | safeJS }}</script>

@@ -17,6 +17,15 @@
 .chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo { color: var(--code-num); }
 .chroma .na, .chroma .nc, .chroma .nd, .chroma .nf, .chroma .nt { color: var(--code-name); }
 .chroma .c, .chroma .c1, .chroma .ch, .chroma .cm, .chroma .cp, .chroma .cpf, .chroma .cs { color: var(--muted); font-style: italic; }
-/* O realce de ABAP não conhece a sintaxe de CDS e marca chaves e @ como erro */
 .chroma .err { color: inherit; background: none; }
 .chroma .hl { display: block; background: var(--tag-bg); }
+
+/* CDS: realce próprio (layouts/_partials/cds-line.html) */
+.c-kw { color: var(--code-name); }
+.c-str { color: var(--code-str); }
+.c-num { color: var(--code-num); }
+.c-ann { color: var(--muted); }
+
+@media print {
+    .dark { --code-kw: #9a5b00; --code-str: #2b6e3a; --code-num: #6b3fc0; --code-name: #0b5cad; }
+}

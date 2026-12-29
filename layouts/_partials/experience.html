@@ -1,0 +1,13 @@
+{{- $lang := .lang }}{{ $full := .full }}
+<ol class="rows rows-cv" role="list">
+    {{- range hugo.Data.cv.experience }}
+    <li class="row">
+        <p class="row-date">{{ partial "tr.html" (dict "v" .period "lang" $lang) }}</p>
+        <div class="row-body">
+            <h3 class="row-title">{{ partial "tr.html" (dict "v" .role "lang" $lang) }}</h3>
+            <p class="row-org">{{ partial "tr.html" (dict "v" .org "lang" $lang) }}</p>
+            {{- if $full }}<p>{{ partial "tr.html" (dict "v" .desc "lang" $lang) }}</p>{{ end }}
+        </div>
+    </li>
+    {{- end }}
+</ol>

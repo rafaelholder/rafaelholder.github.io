@@ -1,5 +1,6 @@
 ---
-title: "Posts"
-description: "Every post, grouped by month."
+title: "Blog"
+description: "Every post, newest first."
+aliases: ["/archive/"]
 translationKey: "posts"
 ---

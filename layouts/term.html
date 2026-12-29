@@ -1,9 +1,5 @@
 {{ define "main" }}
-<header class="page-head">
-    <h1>#{{ .Data.Term }}</h1>
-    <p class="page-lede">{{ i18n "posts" (len .Pages) }} &middot; <a href="{{ .Parent.RelPermalink }}">{{ i18n "all_tags" }}</a></p>
-</header>
-<section class="listing">
-    {{ partial "post-list.html" .Pages }}
-</section>
+{{ partial "page-head.html" (dict "title" (printf "#%s" .Data.Term) "lede" (i18n "posts" (len .Pages))) }}
+{{ partial "post-list.html" (dict "pages" .Pages "h" 2) }}
+<p class="more"><a class="text-link" href="{{ .Parent.RelPermalink }}">{{ i18n "all_tags" }}{{ partial "icon.html" "next" }}</a></p>
 {{ end }}

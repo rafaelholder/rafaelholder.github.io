@@ -19,6 +19,13 @@ timeZone = "America/Recife"
   linkedin = "https://www.linkedin.com/in/rafaelholder/"
   credly = "https://www.credly.com/users/rafaelholder"
 
+# As páginas de tag são noindex, então ficam fora do sitemap
+[[cascade]]
+  [cascade.sitemap]
+    disable = true
+  [cascade.target]
+    kind = "{taxonomy,term}"
+
 [markup.highlight]
   noClasses = false
   lineNos = false
@@ -38,31 +45,20 @@ timeZone = "America/Recife"
   label = "PT"
   weight = 1
   [languages.pt.params]
-    description = "Rafael Holder, Desenvolvedor SAP ABAP na EY. S/4HANA, CDS Views, RAP e Joule, com experiência em backend Java e Segurança da Informação."
+    description = "Rafael Holder, Desenvolvedor SAP ABAP Jr na EY. S/4HANA, CDS Views, RAP e Joule, com experiência em backend Java e Segurança da Informação."
     ogLocale = "pt_BR"
-    # Faixa de aviso abaixo do cabeçalho. Apague noticeTitle para escondê-la.
-    noticeLead = "Certificação nova"
-    noticeTitle = "SAP Certified - Joule Studio Developer"
-    noticeText = "aprovado em dezembro de 2026"
-    noticePage = "/posts/certificacao-sap-joule-studio"
-    noticeLinkText = "Ver certificações"
-    noticeURL = "/sobre/#certificações"
-  [[languages.pt.menus.main]]
-    name = "Blog"
-    pageRef = "/"
-    weight = 1
-  [[languages.pt.menus.main]]
-    name = "Sobre"
-    pageRef = "/sobre"
-    weight = 2
   [[languages.pt.menus.main]]
     name = "Projetos"
     pageRef = "/projetos"
-    weight = 3
+    weight = 1
   [[languages.pt.menus.main]]
-    name = "Arquivo"
-    pageRef = "/arquivo"
-    weight = 4
+    name = "Blog"
+    pageRef = "/posts"
+    weight = 2
+  [[languages.pt.menus.main]]
+    name = "Sobre"
+    pageRef = "/sobre"
+    weight = 3
 
 [languages.en]
   contentDir = "content/en"
@@ -70,27 +66,17 @@ timeZone = "America/Recife"
   label = "EN"
   weight = 2
   [languages.en.params]
-    description = "Rafael Holder, SAP ABAP Developer at EY. S/4HANA, CDS Views, RAP and Joule, with experience in Java backend development and information security."
+    description = "Rafael Holder, Junior SAP ABAP Developer at EY. S/4HANA, CDS Views, RAP and Joule, with experience in Java backend development and information security."
     ogLocale = "en_US"
-    noticeLead = "New certification"
-    noticeTitle = "SAP Certified - Joule Studio Developer"
-    noticeText = "passed in December 2026"
-    noticePage = "/posts/sap-joule-studio-certification"
-    noticeLinkText = "See certifications"
-    noticeURL = "/en/about/#certifications"
-  [[languages.en.menus.main]]
-    name = "Blog"
-    pageRef = "/"
-    weight = 1
-  [[languages.en.menus.main]]
-    name = "About"
-    pageRef = "/about"
-    weight = 2
   [[languages.en.menus.main]]
     name = "Projects"
     pageRef = "/projects"
-    weight = 3
+    weight = 1
   [[languages.en.menus.main]]
-    name = "Archive"
-    pageRef = "/archive"
-    weight = 4
+    name = "Blog"
+    pageRef = "/posts"
+    weight = 2
+  [[languages.en.menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 3

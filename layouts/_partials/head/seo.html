@@ -1,0 +1,55 @@
+{{- $isPost := and .IsPage (eq .Section "posts") }}
+{{- $name := .Title }}
+{{- if eq .Kind "term" }}{{ $name = printf "#%s" .Data.Term }}{{ end }}
+{{- if eq .Kind "taxonomy" }}{{ $name = i18n "tags" }}{{ end }}
+{{- if eq .Kind "404" }}{{ $name = i18n "not_found" }}{{ end }}
+{{- if .IsHome }}{{ $name = printf "%s | %s" site.Title (i18n "role") }}{{ end }}
+{{- $title := cond .IsHome $name (printf "%s | %s" $name site.Title) }}
+{{- $desc := .Description | default site.Params.description }}
+{{- $image := site.Params.ogImage | absURL }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+{{- if in (slice "term" "taxonomy" "404") .Kind }}
+<meta name="robots" content="noindex, follow">
+{{- end }}
+{{- if ne .Kind "404" }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- if .IsTranslated }}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+{{- if eq .Language.Lang "pt" }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+{{- end }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- with site.Home.OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end }}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:type" content="{{ if $isPost }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:title" content="{{ $name }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:image" content="{{ $image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rafael Holder, {{ i18n "role" }}">
+<meta property="og:locale" content="{{ site.Language.Params.ogLocale }}">
+<meta name="twitter:card" content="summary_large_image">
+{{- if $isPost }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">
+{{- range .Params.tags }}
+<meta property="article:tag" content="{{ . }}">
+{{- end }}
+{{- end }}
+{{- $person := dict "@type" "Person" "@id" (printf "%s#person" ("/" | absURL)) "name" "Rafael Holder" "url" ("/" | absURL) "jobTitle" (i18n "role") "worksFor" (dict "@type" "Organization" "name" "EY") "sameAs" (slice site.Params.linkedin site.Params.github site.Params.credly) }}
+{{- $ld := false }}
+{{- if .IsHome }}
+{{- $ld = dict "@context" "https://schema.org" "@graph" (slice $person (dict "@type" "WebSite" "name" site.Title "url" .Permalink "inLanguage" site.Language.Locale)) }}
+{{- else if $isPost }}
+{{- $ld = dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "description" $desc "datePublished" (.Date.Format "2006-01-02") "inLanguage" site.Language.Locale "mainEntityOfPage" .Permalink "image" $image "author" $person }}
+{{- end }}
+{{- with $ld }}
+<script type="application/ld+json">{{ . | jsonify | safeJS }}</script>
+{{- end }}

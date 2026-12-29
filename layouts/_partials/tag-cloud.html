@@ -1,0 +1,7 @@
+{{- with site.Taxonomies.tags }}
+<ul class="tag-cloud" role="list">
+    {{- range .ByCount }}
+    <li><a class="tag" href="{{ .Page.RelPermalink }}">#{{ .Page.Data.Term }}</a> <span class="tag-count">{{ .Count }}</span></li>
+    {{- end }}
+</ul>
+{{- end }}

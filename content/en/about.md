@@ -15,7 +15,7 @@ This background in backend and security helps me deliver scalable, secure SAP so
 
 {{< experiencia >}}
 
-## Certifications
+## Certifications and training
 
 {{< certificacoes >}}
 
@@ -25,4 +25,4 @@ This background in backend and security helps me deliver scalable, secure SAP so
 
 ## Contact
 
-I'm always open to new opportunities, projects and collaborations. Write to [rafaelholder.contato@gmail.com](mailto:rafaelholder.contato@gmail.com) or find me on [LinkedIn](https://www.linkedin.com/in/rafaelholder/) and [GitHub](https://github.com/rafaelholder). My certifications are on [Credly](https://www.credly.com/users/rafaelholder).
+I'm always open to new opportunities, projects and collaborations. Write to [rafaelholder.contato@gmail.com](mailto:rafaelholder.contato@gmail.com) or find me on [LinkedIn](https://www.linkedin.com/in/rafaelholder/) and [GitHub](https://github.com/rafaelholder). My Red Hat, AWS, Cisco and APIsec badges are on [Credly](https://www.credly.com/users/rafaelholder).

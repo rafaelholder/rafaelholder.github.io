@@ -1,0 +1,5 @@
+{{- /* Cabeçalho de página. Recebe dict "title" e, se houver, "lede". */ -}}
+<header class="page-head">
+    <h1>{{ .title }}</h1>
+    {{ with .lede }}<p class="page-lede">{{ . }}</p>{{ end }}
+</header>

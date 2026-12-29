@@ -1,7 +1,15 @@
 {{ define "main" }}
+{{- /* O GitHub Pages serve só o 404 da raiz, então ele fala os dois idiomas. */}}
 <header class="page-head">
+    <p class="notfound-code" aria-hidden="true">sy-subrc = 4</p>
     <h1>{{ i18n "not_found" }}</h1>
     <p class="page-lede">{{ i18n "not_found_text" }}</p>
-    <p><a href="{{ site.Home.RelPermalink }}">{{ i18n "back_home" }}</a></p>
+    <p><a class="text-link" href="{{ site.Home.RelPermalink }}">{{ i18n "back_home" }}{{ partial "icon.html" "next" }}</a></p>
 </header>
+{{- range hugo.Sites }}{{ if ne .Language.Lang $.Language.Lang }}
+<section class="notfound-alt" lang="{{ .Language.Locale }}">
+    <h2>{{ if eq .Language.Lang "en" }}Page not found{{ else }}Página não encontrada{{ end }}</h2>
+    <p><a class="text-link" href="{{ .Home.RelPermalink }}">{{ if eq .Language.Lang "en" }}Go to the English home page{{ else }}Ir para o início em português{{ end }}{{ partial "icon.html" "next" }}</a></p>
+</section>
+{{- end }}{{ end }}
 {{ end }}

@@ -6,16 +6,15 @@
         </a>
         <nav class="site-nav" aria-label="{{ i18n "nav_label" }}">
             {{- range site.Menus.main }}
-            {{- $current := or ($page.IsMenuCurrent "main" .) (and (eq .Name "Blog") (eq $page.Section "posts")) }}
+            {{- $current := or ($page.IsMenuCurrent "main" .) (and (eq .PageRef "/posts") (eq $page.Section "posts")) }}
             <a href="{{ .URL }}"{{ if $current }} aria-current="page"{{ end }}>{{ .Name }}</a>
             {{- end }}
         </nav>
         <div class="header-tools">
-            <div class="lang-switch">
-                {{- $labels := dict "pt" "Mudar para português" "en" "Switch to English" }}
+            <div class="lang-switch" role="group" aria-label="{{ i18n "site_language" }}">
+                {{- $labels := dict "pt" "PT, mudar para português" "en" "EN, switch to English" }}
                 {{- range $i, $s := hugo.Sites }}
                 {{- $lang := $s.Language }}
-                {{- if $i }}<span class="sep" aria-hidden="true">|</span>{{ end }}
                 {{- if eq $lang.Lang $page.Language.Lang }}
                 <span class="current" aria-current="true">{{ upper $lang.Lang }}</span>
                 {{- else }}

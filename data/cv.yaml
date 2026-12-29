@@ -25,6 +25,7 @@ certifications:
   - name: "SAP Certified - Joule Studio Developer"
     issuer: "SAP"
     date: { pt: "dez 2026", en: "Dec 2026" }
+    post: { pt: "/posts/certificacao-sap-joule-studio", en: "/posts/sap-joule-studio-certification" }
   - name: "SAP Certified Back-End Developer"
     issuer: "SAP"
   - name: "Red Hat System Administration I (RH124)"
@@ -49,13 +50,36 @@ skills:
       - { pt: "Comunicação assertiva", en: "Assertive communication" }
 
 projects:
+  # featured: true mostra o projeto em destaque, com problema, decisão e prova (tirados do README).
   - name: "gestao-estoque-api"
+    featured: true
+    kind: { pt: "API de gestão de estoque", en: "Inventory management API" }
+    problem:
+      pt: "Várias pessoas movimentam o mesmo estoque ao mesmo tempo, e um pedido repetido pela rede não pode baixar o saldo duas vezes."
+      en: "Several people move the same stock at the same time, and a request repeated by the network must not deduct it twice."
+    decision:
+      pt: "Ordem global de travas e UPDATE condicional, em SQL explícito no lugar de JPA."
+      en: "A global lock order and conditional UPDATEs, in explicit SQL instead of JPA."
+    proof:
+      pt: "Sem saldo negativo e sem deadlock no teste com 50 threads. São 132 testes, e os de integração rodam contra serviços reais em contêiner."
+      en: "No negative stock and no deadlock in the 50-thread test. 132 tests in all; the integration tests run against real services in containers."
     desc:
       pt: "API de gestão de estoque multi-depósito em Java 25 e Spring Boot 4: lotes por FEFO, concorrência segura, aprovação de ajuste por dois gestores, Keycloak, outbox com RabbitMQ e Testcontainers. Cada regra de negócio é numerada e provada por teste."
       en: "Multi-warehouse inventory API in Java 25 and Spring Boot 4: FEFO batches, safe concurrency, two-manager approval for adjustments, Keycloak, RabbitMQ outbox and Testcontainers. Every business rule is numbered and proven by a test."
     tags: ["Java", "Spring Boot", "PostgreSQL", "Keycloak", "RabbitMQ", "Docker Compose"]
     github: "https://github.com/rafaelholder/gestao-estoque-api"
   - name: "assinaturas-pagamentos"
+    featured: true
+    kind: { pt: "API de cobrança recorrente", en: "Recurring billing API" }
+    problem:
+      pt: "O webhook de pagamento chega duas vezes ou fora de ordem, e o cliente clica duas vezes em assinar."
+      en: "The payment webhook arrives twice or out of order, and the customer clicks subscribe twice."
+    decision:
+      pt: "Uma caixa de entrada guarda só a referência do evento, e o worker relê o estado no gateway antes de aplicar. A ordem de chegada deixa de importar."
+      en: "An inbox stores only a reference to the event, and the worker reads the state back from the gateway before applying it. Arrival order stops mattering."
+    proof:
+      pt: "20 checkouts paralelos viram 1, e 10 reembolsos paralelos nunca passam do valor pago."
+      en: "20 parallel checkouts become 1, and 10 parallel refunds never exceed the amount paid."
     desc:
       pt: "API de planos, assinaturas e cobrança recorrente em NestJS integrada ao Stripe (modo de teste): webhooks duplicados ou fora de ordem, reembolso concorrente, conciliação e trilha de auditoria. Roda sem conta no Stripe, com um simulador da mesma API."
       en: "Plans, subscriptions and recurring billing API in NestJS, integrated with Stripe (test mode): duplicate or out-of-order webhooks, concurrent refunds, reconciliation and an audit trail. Runs without a Stripe account, using a simulator of the same API."
@@ -67,6 +91,12 @@ projects:
       en: "Browser extension (Manifest V3) that hides YouTube and LinkedIn recommendations, Shorts, news and upsells. Minimal permissions, no remote code and 58 tests on GitHub Actions."
     tags: ["JavaScript", "Manifest V3", "GitHub Actions", "Dependabot"]
     github: "https://github.com/rafaelholder/clean-social-networks"
+  - name: "taskflow-devsecops"
+    desc:
+      pt: "Projeto em grupo: esteira no GitHub Actions que bloqueia o merge quando código, dependências, imagem, aplicação em execução ou infraestrutura têm problema."
+      en: "Team project: a GitHub Actions pipeline that blocks the merge when the code, dependencies, image, running app or infrastructure has a problem."
+    tags: ["Python", "GitHub Actions", "DAST", "IaC"]
+    github: "https://github.com/rafaelholder/taskflow-devsecops"
   - name: "SecureValidator"
     desc:
       pt: "Cadastro e login pelo terminal, com senhas em hash bcrypt e banco SQLite. Tem testes e CI."
@@ -86,12 +116,6 @@ projects:
     tags: ["Next.js", "React", "d3-hierarchy", { pt: "WebSocket da Binance", en: "Binance WebSocket" }]
     demo: "https://rafaelholder.github.io/Crypto_Bubbles_BR/"
     github: "https://github.com/rafaelholder/Crypto_Bubbles_BR"
-  - name: "taskflow-devsecops"
-    desc:
-      pt: "Laboratório final de DevSecOps, em grupo: esteira de CI segura para a aplicação TaskFlow, com SAST, DAST, análise de IaC e observabilidade."
-      en: "Final DevSecOps lab, done as a team: a secure CI pipeline for the TaskFlow app, with SAST, DAST, IaC scanning and observability."
-    tags: ["Python", "GitHub Actions", "DAST", "IaC"]
-    github: "https://github.com/rafaelholder/taskflow-devsecops"
   - name: "android-tv-otimizador"
     desc:
       pt: "Scripts PowerShell e guia passo a passo para otimizar Android TV e sticks (Xiaomi, TCL) via ADB, sem root, com restauração."

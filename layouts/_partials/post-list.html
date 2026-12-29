@@ -1,22 +1,19 @@
-{{- /* Lista de posts agrupada por mês. Recebe a lista de páginas. */ -}}
-{{- range .GroupByDate "2006-01" }}
-{{- $first := index .Pages 0 }}
-<div class="month">
-    <h3 class="month-label">{{ time.Format (i18n "month_format") $first.Date }}</h3>
-    <span class="month-count">{{ i18n "posts" (len .Pages) }}</span>
-</div>
-<ul class="entries">
-    {{- range .Pages }}
-    <li class="entry">
-        <time class="entry-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format (i18n "date_short") .Date }}</time>
-        <div class="entry-main">
-            <a class="entry-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+{{- /* Posts em linhas. Recebe dict "pages" lista, "h" nível do título. */ -}}
+{{- $h := .h }}
+<ul class="rows rows-posts" role="list">
+    {{- range .pages }}
+    <li class="row">
+        <p class="row-date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format (i18n "date_row") .Date }}</time></p>
+        <div class="row-body">
+            <h{{ $h }} class="row-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h{{ $h }}>
             {{- with .Description }}
-            <p class="entry-summary">{{ . }}</p>
+            <p>{{ . }}</p>
+            {{- end }}
+            {{- if and .Params.external (not .Params.fullText) }}
+            <p class="row-note">{{ i18n "linkedin_summary" }}</p>
             {{- end }}
         </div>
         {{ partial "tags.html" . }}
     </li>
     {{- end }}
 </ul>
-{{- end }}

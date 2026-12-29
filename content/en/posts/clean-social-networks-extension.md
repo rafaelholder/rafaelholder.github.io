@@ -4,7 +4,6 @@ date: 2026-12-05
 description: "I put a browser extension on GitHub that hides YouTube and LinkedIn recommendations, Shorts, news and upsells, built with security in mind."
 tags: ["extensions", "security", "javascript", "github-actions"]
 translationKey: "clean-social-networks"
-featured: true
 fullText: true
 external: "https://www.linkedin.com/posts/rafaelholder_subi-no-github-uma-extens%C3%A3o-de-navegador-activity-7535084189688369152-tTux"
 ---
@@ -17,7 +16,7 @@ When I open YouTube, I get all that clutter of recommendations, Shorts and so on
 
 I built the extension with security in mind:
 
-- **Minimal permissions:** it only runs on YouTube and LinkedIn.
+- **Minimal permissions:** it only runs on YouTube and LinkedIn. The only external request fetches the dislike count, and it can be turned off.
 - **No remote code:** everything it runs ships in the package. Nothing is downloaded after it is installed.
 - **Nothing is removed from the pages,** only hidden with CSS.
 - **58 automated tests** run on GitHub Actions on every change. Some of them check the security of the code itself. To make sure the tests catch real mistakes, I brought back a bug I had fixed and watched the test fail.

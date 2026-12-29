@@ -1,44 +1,25 @@
 {{ define "main" }}
-{{- $isPost := eq .Section "posts" }}
-<article class="article{{ with .Params.list }} article-{{ . }}{{ end }}">
-    <header class="article-head">
-        {{- if .Params.signature }}
-        <svg class="article-signature" viewBox="0 0 4483 1424" role="img" aria-label="{{ .Params.signature }}"><use href="#signature"/></svg>
-        {{- end }}
-        <h1>{{ .Title }}</h1>
-        {{- if $isPost }}
-        <p class="article-meta">
-            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format (i18n "date_long") .Date }}</time>
-            <span aria-hidden="true">&middot;</span>
-            {{ i18n "reading" .ReadingTime }}
-        </p>
-        {{ partial "tags.html" . }}
-        {{- else }}
-        {{ with .Description }}<p class="page-lede">{{ . }}</p>{{ end }}
-        {{- end }}
-    </header>
-
+{{- if eq .Section "posts" }}{{ partial "post.html" . }}{{ else }}
+{{ partial "page-head.html" (dict "title" .Title "lede" .Description) }}
+<div class="{{ if .Params.signature }}about{{ else }}plain{{ end }}">
     <div class="prose">
         {{ .Content }}
+        {{- with .Params.signature }}
+        {{ partial "signature-symbol.html" . }}
+        <svg class="signature" viewBox="0 0 4483 1424" role="img" aria-label="{{ . }}"><use href="#signature"/></svg>
+        {{- end }}
     </div>
-
-    {{- with .Params.external }}
-    <p class="external-link"><a href="{{ . }}" rel="noopener noreferrer">{{ if $.Params.fullText }}{{ i18n "original_linkedin" }}{{ else }}{{ i18n "read_linkedin" }}{{ end }} <span aria-hidden="true">&#8599;</span></a></p>
+    {{- if .Params.signature }}
+    <aside class="facts" aria-label="{{ i18n "contact" }}">
+        <dl>
+            <div><dt>{{ i18n "contact" }}</dt>
+                <dd><a href="mailto:{{ site.Params.email }}">{{ i18n "email" }}</a></dd>
+                <dd><a href="{{ site.Params.linkedin }}" rel="noopener noreferrer">LinkedIn{{ partial "icon.html" "out" }}</a></dd>
+                <dd><a href="{{ site.Params.github }}" rel="noopener noreferrer">GitHub{{ partial "icon.html" "out" }}</a></dd>
+                <dd><a href="{{ site.Params.credly }}" rel="noopener noreferrer">Credly{{ partial "icon.html" "out" }}</a></dd></div>
+        </dl>
+    </aside>
     {{- end }}
-
-    {{- if eq .Params.list "archive" }}
-    {{ partial "archive.html" . }}
-    {{- end }}
-
-    {{- if $isPost }}
-    <nav class="post-nav">
-        {{- with .NextInSection }}
-        <a class="post-nav-newer" href="{{ .RelPermalink }}"><span>{{ i18n "newer" }}</span>{{ .Title }}</a>
-        {{- end }}
-        {{- with .PrevInSection }}
-        <a class="post-nav-older" href="{{ .RelPermalink }}"><span>{{ i18n "older" }}</span>{{ .Title }}</a>
-        {{- end }}
-    </nav>
-    {{- end }}
-</article>
+</div>
+{{- end }}
 {{ end }}

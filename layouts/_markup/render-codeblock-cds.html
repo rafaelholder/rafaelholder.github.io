@@ -1,0 +1,6 @@
+<div class="code-cds" tabindex="0" role="region" aria-label="CDS"><pre><code>
+{{- range $i, $l := split (trim .Inner "\n\r") "\n" -}}
+<span class="line" data-n="{{ add $i 1 }}">{{ partial "cds-line.html" (strings.TrimRight "\r" $l) }}
+</span>
+{{- end -}}
+</code></pre></div>

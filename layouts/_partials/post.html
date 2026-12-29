@@ -1,0 +1,36 @@
+{{- /* Post. Com split: true, o primeiro bloco de código fica fixo ao lado do texto, e os títulos com
+       data-lines="1-2" acendem as linhas correspondentes (main.js). */ -}}
+{{- $stub := and .Params.external (not .Params.fullText) }}
+<article class="post{{ if .Params.split }} post-split{{ end }}">
+    <header class="page-head">
+        <h1>{{ .Title }}</h1>
+        {{ if not $stub }}{{ with .Description }}<p class="page-lede">{{ . }}</p>{{ end }}{{ end }}
+    </header>
+    <div class="post-grid">
+        <div class="post-side">
+            <p class="post-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format (i18n "date_long") .Date }}</time>{{ if not $stub }}<span>{{ i18n "reading" .ReadingTime }}</span>{{ end }}</p>
+            {{ partial "tags.html" . }}
+            {{- if and (not .Params.split) (gt (len (findRE `<h2` .Content)) 2) }}
+            <nav class="toc" aria-label="{{ i18n "on_this_page" }}">{{ .TableOfContents }}</nav>
+            {{- end }}
+        </div>
+        <div class="prose">
+            {{ .Content }}
+        </div>
+    </div>
+    <footer class="post-foot">
+        {{- with .Params.external }}
+        <p><a class="button" href="{{ . }}" rel="noopener noreferrer">{{ if $.Params.fullText }}{{ i18n "original_linkedin" }}{{ else }}{{ i18n "read_linkedin" }}{{ end }}{{ partial "icon.html" "out" }}</a></p>
+        {{- end }}
+        {{- if or .NextInSection .PrevInSection }}
+        <nav class="post-nav" aria-label="Blog">
+            {{- with .PrevInSection }}
+            <a href="{{ .RelPermalink }}"><span>{{ i18n "older" }}</span>{{ .Title }}</a>
+            {{- end }}
+            {{- with .NextInSection }}
+            <a class="post-nav-newer" href="{{ .RelPermalink }}"><span>{{ i18n "newer" }}</span>{{ .Title }}</a>
+            {{- end }}
+        </nav>
+        {{- end }}
+    </footer>
+</article>

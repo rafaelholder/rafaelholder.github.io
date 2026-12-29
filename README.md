@@ -1,8 +1,8 @@
 # rafaelholder.github.io
 
-Site pessoal e blog de Rafael Holder, Desenvolvedor SAP ABAP. No ar em [rafaelholder.github.io](https://rafaelholder.github.io/).
+Site pessoal e blog de Rafael Holder, Desenvolvedor SAP ABAP Jr. No ar em [rafaelholder.github.io](https://rafaelholder.github.io/).
 
-É um blog de texto: a página inicial lista os posts por mês, cada post tem tags, e há páginas de Sobre, Projetos e Arquivo. O site tem versão em português (na raiz) e em inglês (em `/en/`), tema escuro (padrão) e claro, e a identidade visual "Terminal": marca `› rh_`, títulos em Martian Mono, texto em IBM Plex Sans e o âmbar como destaque.
+A página inicial abre com uma view CDS que descreve o site e, embaixo, a prévia dos dados dela: a linha do código e a linha da prévia acendem juntas. Depois vêm projetos, blog, experiência e contato. O site tem versão em português (na raiz) e em inglês (em `/en/`), tema escuro (padrão) e claro, e a identidade visual "Terminal": marca `› rh_`, títulos em Martian Mono, texto em IBM Plex Sans e o âmbar só no que é ativo.
 
 ## Como está organizado
 
@@ -11,8 +11,9 @@ Site pessoal e blog de Rafael Holder, Desenvolvedor SAP ABAP. No ar em [rafaelho
 | `hugo.toml` | Configuração: idiomas, menus, links de contato |
 | `content/pt/`, `content/en/` | Textos em Markdown, um diretório por idioma |
 | `content/*/posts/` | Os posts. Um post e a tradução dele compartilham o `translationKey` |
-| `data/cv.yaml` | Experiência, habilidades e projetos, nos dois idiomas |
-| `layouts/` | Templates do Hugo, partials e shortcodes (`experiencia`, `habilidades`, `projetos`) |
+| `data/cv.yaml` | Experiência, certificações, habilidades e projetos, nos dois idiomas. `featured: true` põe o projeto em destaque, com problema, decisão e prova |
+| `layouts/` | Templates do Hugo, partials e shortcodes (`experiencia`, `certificacoes`, `habilidades`, `projetos`) |
+| `layouts/_markup/` | Realce próprio para blocos de código `cds` |
 | `assets/css/`, `assets/js/` | CSS e JavaScript, minificados pelo Hugo no build |
 | `i18n/` | Textos fixos da interface em PT e EN |
 | `static/assets/` | Ícone, og-image e imagens servidas como estão |
@@ -44,7 +45,13 @@ translationKey: "um-identificador"
 Texto em Markdown.
 ```
 
-Para a versão em inglês, crie `content/en/posts/<slug>.md` com o mesmo `translationKey`. Um post sem tradução aparece só no idioma em que foi escrito. Para um texto que vive em outro lugar (como no LinkedIn), acrescente `external: "<url>"` e o post ganha o link para o original.
+Para a versão em inglês, crie `content/en/posts/<slug>.md` com o mesmo `translationKey`. Um post sem tradução aparece só no idioma em que foi escrito. Para um texto que vive em outro lugar (como no LinkedIn), acrescente `external: "<url>"` e o post ganha o link para o original. `featured: true` faz do post o destaque do blog na página inicial.
+
+Blocos de código CDS usam a linguagem `cds`. Com `split: true`, o primeiro bloco fica fixo ao lado do texto em telas largas, e um título como `## A composição {data-lines="5"}` acende a linha 5 enquanto a seção é lida.
+
+## Segurança
+
+Em produção a página leva uma Content-Security-Policy que só aceita scripts do próprio site; o único script embutido (`assets/js/theme.js`) é liberado pelo hash, calculado no build. Por isso não use `style=""` nem `<script>` soltos nos templates.
 
 ## Publicação
 

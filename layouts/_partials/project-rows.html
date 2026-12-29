@@ -1,0 +1,18 @@
+{{- /* Projetos em linhas. Recebe dict "items" projetos, "lang" idioma, "h" nível do título. */ -}}
+{{- $lang := .lang }}{{ $h := .h }}
+<ul class="rows rows-projects" role="list">
+    {{- range .items }}
+    <li class="row">
+        <h{{ $h }} class="row-title"><a href="{{ .github }}" rel="noopener noreferrer">{{ .name }}{{ partial "icon.html" "out" }}</a></h{{ $h }}>
+        <div class="row-body">
+            <p>{{ partial "tr.html" (dict "v" .desc "lang" $lang) }}</p>
+            {{- with .demo }}
+            <p><a class="text-link" href="{{ . }}" rel="noopener noreferrer">{{ i18n "demo" }}{{ partial "icon.html" "out" }}</a></p>
+            {{- end }}
+        </div>
+        <p class="row-meta">
+            {{- range $i, $t := .tags }}{{ if $i }}, {{ end }}{{ partial "tr.html" (dict "v" $t "lang" $lang) }}{{ end -}}
+        </p>
+    </li>
+    {{- end }}
+</ul>

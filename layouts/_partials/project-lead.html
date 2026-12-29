@@ -1,0 +1,14 @@
+{{- /* Projeto em destaque. Recebe dict "p" projeto, "lang" idioma, "h" nível do título. */ -}}
+{{- $p := .p }}{{ $lang := .lang }}
+<article class="lead">
+    <header class="lead-head">
+        <h{{ .h }} class="lead-title"><a href="{{ $p.github }}" rel="noopener noreferrer">{{ replace $p.name "-" "-<wbr>" | safeHTML }}{{ partial "icon.html" "out" }}</a></h{{ .h }}>
+        <p class="lead-kind">{{ partial "tr.html" (dict "v" $p.kind "lang" $lang) }}</p>
+    </header>
+    <dl class="lead-facts">
+        {{- range $k := slice "problem" "decision" "proof" }}
+        <div class="fact fact-{{ $k }}"><dt>{{ i18n $k }}</dt><dd>{{ partial "tr.html" (dict "v" (index $p $k) "lang" $lang) }}</dd></div>
+        {{- end }}
+        <div class="fact fact-stack"><dt>{{ i18n "stack" }}</dt><dd>{{ delimit $p.tags ", " }}</dd></div>
+    </dl>
+</article>
