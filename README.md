@@ -16,6 +16,7 @@ A página inicial abre com uma view CDS que descreve o site e, embaixo, a prévi
 | `layouts/_markup/` | Realce próprio para blocos de código `cds` |
 | `assets/css/`, `assets/js/` | CSS e JavaScript, minificados pelo Hugo no build |
 | `i18n/` | Textos fixos da interface em PT e EN |
+| `static/fonts/` | Martian Mono, IBM Plex Sans e IBM Plex Mono (latino), com as licenças SIL OFL 1.1 |
 | `static/assets/` | Ícone, og-image e imagens servidas como estão |
 | `.github/workflows/hugo.yml` | Compila e publica no GitHub Pages a cada push na `main` |
 
@@ -51,7 +52,7 @@ Blocos de código CDS usam a linguagem `cds`. Com `split: true`, o primeiro bloc
 
 ## Segurança
 
-Em produção a página leva uma Content-Security-Policy que só aceita scripts do próprio site; o único script embutido (`assets/js/theme.js`) é liberado pelo hash, calculado no build. Por isso não use `style=""` nem `<script>` soltos nos templates.
+Em produção a página leva uma Content-Security-Policy que só aceita scripts, estilos e fontes do próprio site; o único script embutido (`assets/js/theme.js`) é liberado pelo hash, calculado no build. Por isso não use `style=""` nem `<script>` soltos nos templates.
 
 ## Publicação
 

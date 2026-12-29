@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="{{ "assets/logo.svg" | relURL }}">
     <link rel="apple-touch-icon" href="{{ "assets/apple-touch-icon.png" | relURL }}">
     {{ partial "head/fonts.html" . }}
-    {{- $css := slice (resources.Get "css/main.css") (resources.Get "css/syntax.css") | resources.Concat "css/site.css" | minify | fingerprint }}
+    {{- $css := slice (resources.Get "css/fonts.css") (resources.Get "css/main.css") (resources.Get "css/syntax.css") | resources.Concat "css/site.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 </head>
 <body>
